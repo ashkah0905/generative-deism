@@ -1,6 +1,12 @@
 ---
 import Layout from '../Layout.astro'
-import { Content, getHeadings } from '../../創発理神論_教義_v0.2.0.md'
+import { Content as Farewell } from '../text/farewell.md'
+import { compiledContent, getHeadings } from '../../創発理神論_教義_v0.2.0.md'
+// 正本の各条の本文には手を加えず、対象の条が終わる位置にナビゲーションを挿入する。
+const doctrine = (await compiledContent()).replace(
+  /<h3 id="(?:第八条死と有限性|第十条葬送と追悼)">[\s\S]*?<\/p>(?=\s*<(?:h3|hr)\b)/g,
+  section => section + '<a class="supplement-link" href="#farewell">補足「葬送の言葉」を読む ↓</a>'
+)
 const headings = getHeadings().filter(h => h.depth > 1)
 ---
 <Layout title="教義" description="創発理神論 教義 v0.2.0 確定稿。基本理念、全十五条、付記と更新履歴。">
@@ -11,6 +17,7 @@ const headings = getHeadings().filter(h => h.depth > 1)
           <summary id="toc-summary">教義　目次</summary>
           <nav aria-label="教義の目次">
             {headings.map(h => <a class:list={{chapter: h.depth === 2}} href={'#' + h.slug}>{h.text}</a>)}
+            <a class="chapter" href="#farewell">補足　葬送の言葉</a>
           </nav>
         </details>
         <script is:inline>
@@ -22,7 +29,14 @@ const headings = getHeadings().filter(h => h.depth > 1)
           narrow.addEventListener('change', setLayout)
         </script>
       </aside>
-      <article><Content /></article>
+      <div class="reading">
+        <article set:html={doctrine} />
+        <section id="farewell" tabindex="-1" aria-labelledby="farewell-title">
+          <span>補足</span>
+          <h2 id="farewell-title">葬送の言葉</h2>
+          <Farewell />
+        </section>
+      </div>
     </div>
     <a class="return" href="#toc-summary">目次へ ↑</a>
   </div>

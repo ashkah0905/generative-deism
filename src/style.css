@@ -85,3 +85,19 @@ aside nav{columns:1}
 .hero{width:96%}
 .intro{padding-block:3rem}
 }
+
+.reading{max-width:42rem;margin-inline:auto;min-width:0}
+article>a.supplement-link{margin-top:.8rem;padding:.35rem 0;color:#684921;font-size:.9375rem}
+#farewell{margin-top:4rem;border-top:1px solid #baa881;padding:2.5rem 0 1rem;line-height:2.15;letter-spacing:.04em}
+#farewell:focus{outline:1px solid #997841;outline-offset:.5rem}
+#farewell>span{font-size:.9rem;color:#684921;letter-spacing:.22em}
+#farewell h2{color:#614520;margin:.2rem 0 1.2rem;letter-spacing:.1em}
+#farewell blockquote{margin:2rem 0;padding:1.4rem clamp(1rem,4vw,2rem);border-left:2px solid #997841;background:#e8dfca;font-size:1.125rem;line-height:2.25;line-break:strict;text-wrap:balance}
+@media(max-width:600px){
+  #farewell blockquote{font-size:1.0625rem;margin:1.5rem 0;padding:1.2rem .9rem}
+}
+@media(max-width:600px) and (max-height:650px){
+  #farewell{padding-top:1rem;line-height:1.85}
+  #farewell h2{margin-bottom:.5rem}
+  #farewell blockquote{margin:1rem 0;padding-block:.8rem;line-height:2}
+}
