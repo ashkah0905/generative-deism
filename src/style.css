@@ -62,7 +62,8 @@ aside{position:static;border:1px solid #baa881;padding:1rem;margin:0 auto 2rem;m
 aside nav{columns:2}
 aside a{min-height:2.75rem;display:flex;align-items:center}
 aside summary{line-height:2.75rem}
-.return:not([hidden]){display:block;position:fixed;bottom:.7rem;right:.7rem;background:var(--ink);color:var(--cream);padding:.5rem .8rem;font-size:.9rem}
+.paper:has(> .return:not([hidden])){padding-bottom:.7rem}
+.return:not([hidden]){display:block;position:sticky;bottom:.7rem;width:fit-content;margin:3.5rem calc(.7rem - 6vw) 0 auto;background:var(--ink);color:var(--cream);padding:.5rem .8rem;font-size:.9rem}
 .paper .return:hover{color:var(--gold)}
 }
 @media(max-width:800px){
