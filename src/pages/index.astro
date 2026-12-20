@@ -1,0 +1,21 @@
+---
+import Layout from '../Layout.astro'
+import { Content } from '../text/introduction.md'
+import source from '../../創発理神論_教義_v0.2.0.md?raw'
+const principles = source.split('## 基本理念')[1].split('##')[0].trim().split(/\r?\n/)
+---
+<Layout description="創発理神論（Generative Deism）の基本理念と教義を紹介します。宇宙の根本的な仕組み「根源」と、そこから多様な現象が生まれる世界についての思想です。">
+  <section class="sky">
+    <div class="hero">
+      <div class="title">
+        <h1>創発理神論</h1>
+        <div class="english" lang="en">Generative Deism</div>
+        <div class="rule"></div>
+        <p>{principles.map(line => <span>{line.trim()}</span>)}</p>
+        <a class="read" href={import.meta.env.BASE_URL + 'doctrine/'}>教義を読む <span aria-hidden="true">⟶</span></a>
+      </div>
+      <img src={import.meta.env.BASE_URL + 'galaxy.svg'} fetchpriority="high" alt="" width="660" height="660" />
+    </div>
+  </section>
+  <div class="intro"><Content /></div>
+</Layout>

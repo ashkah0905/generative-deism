@@ -1,0 +1,10 @@
+---
+import Layout from '../Layout.astro'
+import { Content } from '../text/about.md'
+---
+<Layout title="サイトについて" description="創発理神論の紹介サイトの目的と、教義と活動方針の関係を説明します。会員募集や宗教団体への勧誘、献金のお願いは行いません。">
+  <div class="paper"><article>
+    <Content />
+    <a href={import.meta.env.BASE_URL + 'doctrine/'}>教義と付記を読む →</a>
+  </article></div>
+</Layout>

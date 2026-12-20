@@ -1,0 +1,49 @@
+---
+import './fonts/noto-serif-jp.css'
+import './style.css'
+const { title, description } = Astro.props
+const base = import.meta.env.BASE_URL
+const pageTitle = title ? title + ' ｜ 創発理神論' : '創発理神論 ｜ Generative Deism'
+const canonical = new URL(Astro.url.pathname, Astro.site)
+const image = new URL(base + 'ogp.png', Astro.site)
+const imageAlt = '創発理神論 Generative Deism　濃紺の星空に浮かぶ金色の渦巻銀河'
+const links = [['', 'トップ'], ['doctrine/', '教義'], ['about/', 'サイトについて']]
+---
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={base + 'favicon.svg'} type="image/svg+xml" sizes="any" />
+    <link rel="icon" href={base + 'favicon.png'} type="image/png" sizes="64x64" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:site_name" content="創発理神論" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={image.href} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image.href} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+  </head>
+  <body id="top">
+    <header>
+      <a class="brand" href={base}>創発理神論</a>
+      <nav aria-label="メイン">
+        {links.map(([path, name]) => <a href={base + path} aria-current={Astro.url.pathname === base + path ? 'page' : undefined}>{name}</a>)}
+      </nav>
+    </header>
+    <main><slot /></main>
+    <footer><span lang="en">Generative Deism</span><a href="#top">ページ上部へ ↑</a></footer>
+  </body>
+</html>

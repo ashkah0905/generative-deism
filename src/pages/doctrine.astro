@@ -1,0 +1,72 @@
+---
+import Layout from '../Layout.astro'
+import { Content, getHeadings } from '../../創発理神論_教義_v0.2.0.md'
+const headings = getHeadings().filter(h => h.depth > 1)
+---
+<Layout title="教義" description="創発理神論 教義 v0.2.0 確定稿。基本理念、全十五条、付記と更新履歴。">
+  <div class="paper">
+    <div class="book">
+      <aside id="toc">
+        <details>
+          <summary id="toc-summary">教義　目次</summary>
+          <nav aria-label="教義の目次">
+            {headings.map(h => <a class:list={{chapter: h.depth === 2}} href={'#' + h.slug}>{h.text}</a>)}
+          </nav>
+        </details>
+        <script is:inline>
+          const toc = document.getElementById('toc')
+          const disclosure = toc.querySelector('details')
+          const narrow = matchMedia('(max-width: 950px)')
+          const setLayout = () => { disclosure.open = !narrow.matches }
+          setLayout()
+          narrow.addEventListener('change', setLayout)
+        </script>
+      </aside>
+      <article><Content /></article>
+    </div>
+    <a class="return" href="#toc-summary">目次へ ↑</a>
+  </div>
+  <script is:inline>
+    const entries = [...toc.querySelectorAll('nav a')]
+    const sections = entries.map(link => document.getElementById(decodeURIComponent(link.hash.slice(1))))
+    let current
+
+    function trackReading() {
+      const line = Math.min(innerHeight * 0.2, 120)
+      const atEnd = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2
+      let index = sections.length - 1
+      if (!atEnd) {
+        while (index >= 0 && sections[index].getBoundingClientRect().top > line) index--
+      }
+      // Keep the last reading position marked when returning to the mobile contents.
+      if (index < 0 && narrow.matches) return
+      const link = entries[index]
+      if (current === link) return
+      current?.removeAttribute('aria-current')
+      toc.querySelector('.reading-chapter')?.classList.remove('reading-chapter')
+      current = link
+      if (!link) return
+      link.setAttribute('aria-current', 'location')
+      while (index > 0 && !entries[index].classList.contains('chapter')) index--
+      entries[index].classList.add('reading-chapter')
+      if (narrow.matches || !disclosure.open || toc.contains(document.activeElement)) return
+      const box = toc.getBoundingClientRect()
+      const row = link.getBoundingClientRect()
+      if (row.top < box.top || row.bottom > box.bottom) {
+        toc.scrollTop += row.top - box.top - toc.clientHeight / 2
+      }
+    }
+
+    const returnLink = document.querySelector('.return')
+    new IntersectionObserver(([entry]) => {
+      returnLink.hidden = entry.isIntersecting
+    }).observe(toc)
+    returnLink.addEventListener('click', () => {
+      disclosure.open = true
+    })
+    window.addEventListener('scroll', trackReading, { passive: true })
+    window.addEventListener('resize', trackReading)
+    window.addEventListener('pageshow', trackReading)
+    document.fonts.ready.then(trackReading)
+  </script>
+</Layout>

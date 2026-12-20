@@ -1,0 +1,13 @@
+{
+  "dependencies": {
+    "astro": "6.4.8"
+  },
+  "name": "generative-deism",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "private": true
+}
